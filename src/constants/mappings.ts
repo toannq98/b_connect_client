@@ -1,0 +1,16 @@
+export const levelsMapping: Record<number, string> = {
+  0: "Newbie",
+  1: "Y",
+  2: "Y+",
+  3: "TBY-",
+  4: "TBY",
+  5: "TBY+",
+  6: "TB-",
+  7: "TB",
+  8: "TB+",
+  9: "Khá-",
+  10: "Khá",
+  11: "Khá+",
+  12: "BC",
+  13: "CN",
+};

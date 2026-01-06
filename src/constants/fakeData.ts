@@ -1,0 +1,73 @@
+import type { StadiumsType } from "@/components/AddressSelectSearch";
+import type { BallType } from "@/components/BallTypeSelectSearch";
+
+export const stadiums: StadiumsType[] = [
+  {
+    id: 1,
+    name: "Sân cầu Nguyễn Du",
+    address: "Nguyễn Du, Hà Nội",
+    lat: 21.0278,
+    lng: 105.8342,
+  },
+  {
+    id: 2,
+    name: "Sân cầu Thành Công",
+    address: "Thành Công, Hà Nội",
+    lat: 21.0115,
+    lng: 105.8352,
+  },
+  {
+    id: 3,
+    name: "Sân cầu Sao Mai",
+    address: "Sao Mai, Hà Nội",
+    lat: 21.0365,
+    lng: 105.8431,
+  },
+  {
+    id: 4,
+    name: "Sân cầu Đại Kim",
+    address: "Đại Kim, Hà Nội",
+    lat: 20.993,
+    lng: 105.8522,
+  },
+  {
+    id: 5,
+    name: "Sân cầu Mỹ Đình",
+    address: "Mỹ Đình, Hà Nội",
+    lat: 21.0287,
+    lng: 105.8042,
+  },
+];
+
+export const ballTypes: BallType[] = [
+  { id: 1, name: "Yonex AS-50 (Feather)" },
+  { id: 2, name: "Yonex Mavis 300 (Plastic)" },
+  { id: 3, name: "Victor Master Ace (Feather)" },
+  { id: 4, name: "RSL Tourney (Feather)" },
+  { id: 5, name: "RSL Classic (Feather)" },
+  { id: 6, name: "Li-Ning 69 (Feather)" },
+  { id: 7, name: "Li-Ning A+ (Plastic)" },
+  { id: 8, name: "Kumpoo KSP Series (Feather)" },
+  { id: 9, name: "Carlton Gold (Feather)" },
+  { id: 10, name: "Gosen Tribute (Feather)" },
+  { id: 11, name: "Apacs Feather Pro" },
+  { id: 12, name: "Mizuno Feather Premium" },
+  { id: 13, name: "Pro's Pro Feather" },
+  { id: 14, name: "Gold Cup Feather (Competition)" },
+  { id: 15, name: "Thành Công (Feather) — thương hiệu Việt" },
+  { id: 16, name: "Sao Mai (Feather) — thương hiệu Việt" },
+  { id: 17, name: "Economy Plastic (Training)" },
+  { id: 18, name: "Tournament Feather Premium" },
+  { id: 19, name: "High Altitude Feather (for altitude play)" },
+  { id: 20, name: "Slow Speed Feather (Beginner)" },
+  { id: 21, name: "Fast Speed Feather (Tournament)" },
+  { id: 22, name: "Speed 76 (Feather)" },
+  { id: 23, name: "Speed 78 (Feather)" },
+  { id: 24, name: "Speed 80 (Feather)" },
+  { id: 25, name: "Speed 82 (Feather)" },
+  { id: 26, name: "Junior Nylon (Kids)" },
+  { id: 27, name: "Indoor Nylon (Plastic, indoor use)" },
+  { id: 28, name: "Outdoor Nylon (Durable plastic)" },
+  { id: 29, name: "Training Pack (6-pack Plastic)" },
+  { id: 30, name: "Custom Logo Shuttle (OEM)" },
+];
