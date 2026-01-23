@@ -8,8 +8,8 @@ import TopPlayersRanking from "@/features/player-ranking/page/main";
 import PostCreatePage from "@/features/posts/pages/create";
 import PostDetailPage from "@/features/posts/pages/detail";
 import PostEditPage from "@/features/posts/pages/edit";
-import EditProfilePage from "@/features/profile/page/edit";
-import Profile from "@/features/profile/page/main";
+import EditProfilePage from "@/features/user/page/edit";
+import Profile from "@/features/user/page/main";
 import SearchPage from "@/features/search/page/main";
 import RecruiterDetail from "@/features/trusted-recruiters/page/detail";
 import TrustedRecruiters from "@/features/trusted-recruiters/page/main";
@@ -50,7 +50,7 @@ export const router = createBrowserRouter([
             element: <PostCreatePage />,
           },
           {
-            path: ":userName",
+            path: ":username",
             element: <Profile />,
           },
           {

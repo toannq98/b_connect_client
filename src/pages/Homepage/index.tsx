@@ -9,11 +9,25 @@ import { FunnelPlus, Plus } from "lucide-react";
 import { useState } from "react";
 import SideDrawer from "@/components/SideDrawer";
 import FilterSort from "@/features/posts/pages/list/components/FilterSort";
-import { useProfile } from "@/features/user/hook/useProfile";
+import { useMeQuery } from "@/features/user/tanstack/queries/me.query";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+// import { useProfile } from "@/features/user/hook/useProfile";
+
+type ProfileSummary = {
+  username: string;
+  avatar?: string;
+  fullName?: string;
+};
 
 const Homepage: React.FC = () => {
   const { t } = useTranslation();
-  const { profile } = useProfile();
+  const { data: profile } = useMeQuery<ProfileSummary>({
+    select: (u) => ({
+      username: u.username,
+      avatar: u.avatar ?? undefined,
+      fullName: u.full_name ?? undefined,
+    }),
+  });
   const isLogin = useAppSelector((s) => s.auth.isLogin);
   const isMobile = useMediaQuery();
   const navigate = useNavigate();
@@ -39,11 +53,15 @@ const Homepage: React.FC = () => {
       <div className="pt-[60px] sm:pt-0">
         {isLogin && (
           <div className="p-4 border-b border-secondary-border flex gap-2 items-center">
-            <img
-              className="w-10 h-10 rounded-full"
-              src={profile?.avatar}
-              alt="avatar"
-            />
+            <Avatar className="w-10 h-10">
+              <AvatarImage
+                className="object-cover"
+                src={profile?.avatar}
+                alt="@shadcn"
+              />
+              <AvatarFallback>N/A</AvatarFallback>
+            </Avatar>
+
             <div
               onClick={() => navigate("/post/create")}
               className="flex-1 cursor-pointer h-10 bg-[#f0f2f5] flex justify-start px-4 items-center rounded-4xl hover:bg-[#e4e6e9] text-[#65686C] font-medium"

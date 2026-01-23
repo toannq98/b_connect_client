@@ -1,9 +1,9 @@
-import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import Cookies from "js-cookie";
-import { useDispatch } from "react-redux";
-import { login } from "../slice/auth-slice";
 import LoadingSpinner from "@/components/Icons/LoadingSpinner";
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { tokenService } from "../services/token.service";
+import { login } from "../slice/auth-slice";
 
 const GoogleCallbackPage: React.FC = () => {
   const navigate = useNavigate();
@@ -20,9 +20,7 @@ const GoogleCallbackPage: React.FC = () => {
     }
 
     // ✅ Lưu cookie
-    Cookies.set("access_token", accessToken, { expires: 1, sameSite: "Lax" });
-    Cookies.set("refresh_token", refreshToken, { expires: 7, sameSite: "Lax" });
-
+    tokenService.setToken(accessToken, refreshToken);
     dispatch(login());
     navigate("/");
   }, [navigate]);

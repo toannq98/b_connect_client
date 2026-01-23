@@ -1,10 +1,12 @@
 import LogoZS from "@/components/Icons/Logo";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import authService from "@/features/auth/services/auth-service";
+import { logoutUser } from "@/features/auth/tanstack";
+import { useMeQuery } from "@/features/user/tanstack/queries/me.query";
 import { useScrollDirection } from "@/hooks/useScrollDirection";
 import { useAppSelector } from "@/store/hook";
 import {
@@ -27,13 +29,32 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink, useNavigate } from "react-router-dom";
 import LanguageSwitcher from "../../LanguageSwitcher";
+import { useCountFriendReqeustQuery } from "@/features/friends/tanstack/queries/count-request-friend.query";
 
 interface HeaderProps {
   shouldHideBottomNav: boolean;
 }
 
+type ProfileSummary = {
+  username: string;
+  avatar?: string;
+  fullName?: string;
+};
+
 const Header: React.FC<HeaderProps> = ({ shouldHideBottomNav }) => {
   const { t } = useTranslation();
+  const { data: requestFriendCount } = useCountFriendReqeustQuery();
+
+  const { data: profile } = useMeQuery<ProfileSummary>({
+    select: (u) => ({
+      username: u.username,
+      avatar: u.avatar ?? undefined,
+      fullName: u.full_name ?? undefined,
+    }),
+  });
+
+  // console.log("username", username);
+
   const showNavbar = useScrollDirection();
   // const dispatch = useAppDispatch();
   const navigate = useNavigate();
@@ -41,17 +62,20 @@ const Header: React.FC<HeaderProps> = ({ shouldHideBottomNav }) => {
   const isLogin = useAppSelector((state) => state.auth.isLogin);
   const [notificationsCount, setNotificationsCount] = useState(3);
   const [messageCount, setMessageCount] = useState(5);
-  const [friendRequestCount, setFriendRequestCount] = useState(2); // ✅ mới thêm
+  // const [friendRequestCount, setFriendRequestCount] = useState(2); // ✅ mới thêm
 
   const handleLogout = () => {
-    authService.logout();
-    // dispatch(logout());
+    logoutUser();
   };
 
   const menuItems = [
     { label: t("menu_left.home"), icon: HouseLine, path: "/" },
     { label: t("menu_left.search"), icon: MagnifyingGlass, path: "/search" },
-    { label: t("menu_left.profile"), icon: UserCircle, path: "/profile" },
+    {
+      label: t("menu_left.profile"),
+      icon: UserCircle,
+      path: `/${profile?.username}`,
+    },
     {
       label: t("menu_left.notifications"),
       icon: BellSimple,
@@ -68,7 +92,7 @@ const Header: React.FC<HeaderProps> = ({ shouldHideBottomNav }) => {
       label: t("Bạn bè"), // ✅ Lời mời kết bạn
       icon: Users,
       path: "/friends",
-      badgeCount: friendRequestCount,
+      badgeCount: requestFriendCount,
     },
     {
       label: t("menu_left.active_members"),
@@ -147,7 +171,7 @@ const Header: React.FC<HeaderProps> = ({ shouldHideBottomNav }) => {
                           weight={isActive ? "fill" : "regular"}
                           className="text-[#0f1419]"
                         />
-                        {badgeCount && badgeCount > 0 && (
+                        {typeof badgeCount === "number" && badgeCount > 0 && (
                           <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] flex items-center justify-center text-[11px] font-bold text-white bg-red-500 rounded-full">
                             {badgeCount > 99 ? "99+" : badgeCount}
                           </span>
@@ -186,14 +210,26 @@ const Header: React.FC<HeaderProps> = ({ shouldHideBottomNav }) => {
                   <PopoverTrigger asChild>
                     <button className="flex items-center justify-between mx-auto w-fit xl:w-full p-3 hover:bg-gray-100 rounded-4xl">
                       <div className="flex items-center gap-2">
-                        <img
+                        {/* <img
                           className="w-10 h-10 rounded-full"
                           alt="avt"
                           src="https://i.pravatar.cc/150?img=12"
-                        />
+                        /> */}
+                        <Avatar className="w-10 h-10">
+                          <AvatarImage
+                            className="object-cover"
+                            src={profile?.avatar}
+                            alt="@shadcn"
+                          />
+                          <AvatarFallback>N/A</AvatarFallback>
+                        </Avatar>
                         <div className="hidden xl:block text-left">
-                          <p className="text-sm font-semibold">Nong Toan</p>
-                          <p className="text-xs text-gray-500">@nongtoan98</p>
+                          <p className="text-sm font-semibold">
+                            {profile?.fullName ?? "N/A"}
+                          </p>
+                          <p className="text-xs text-gray-500">
+                            @{profile?.username ?? "N/A"}
+                          </p>
                         </div>
                       </div>
                       <DotsThree

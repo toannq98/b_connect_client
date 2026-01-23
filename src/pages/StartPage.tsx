@@ -1,5 +1,5 @@
 import LoginModal from "@/features/auth/modal/LoginModal";
-import authService from "@/features/auth/services/auth-service";
+import { useLoginGoogle } from "@/features/auth/tanstack";
 import { useState } from "react";
 
 type OpenModalState = {
@@ -8,6 +8,7 @@ type OpenModalState = {
 };
 
 const StartPage: React.FC = () => {
+  const loginGoogle = useLoginGoogle();
   const [openModal, setOpenModal] = useState<OpenModalState>({ isOpen: false });
 
   const handleOpenLoginModal = (type: any) => {
@@ -17,7 +18,7 @@ const StartPage: React.FC = () => {
   const handleLoginGoogle = async () => {
     console.log("vao day");
     try {
-      await authService.loginGoogle();
+      loginGoogle();
     } catch (error) {
       console.log("error", error);
     }

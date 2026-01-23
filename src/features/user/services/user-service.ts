@@ -1,5 +1,5 @@
 import axiosClient from "@/lib/axios";
-import type { ApiResponse } from "@/types/api-type";
+import type { ApiResponse } from "@/types/response-api.type";
 import AUTH_API from "../constants/endpoint";
 
 const userService = {

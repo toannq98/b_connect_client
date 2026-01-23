@@ -1,9 +1,10 @@
 import { API_URL } from "@/constants/core";
 import AUTH_API from "@/features/auth/constants/endpoint";
-import authService from "@/features/auth/services/auth-service";
-import { tokenService } from "@/features/auth/services/token-service";
+// import authService from "@/features/auth/api/auth.api";
+import { tokenService } from "@/features/auth/services/token.service";
+import { logoutUser } from "@/features/auth/tanstack";
 import type { RefreshTokenResponse } from "@/features/auth/types/auth-types";
-import type { ApiResponse } from "@/types/api-type";
+import type { ApiResponse, InfiniteResponse } from "@/types/response-api.type";
 import type {
   AxiosError,
   AxiosInstance,
@@ -11,7 +12,6 @@ import type {
   InternalAxiosRequestConfig,
 } from "axios";
 import axios from "axios";
-import Cookies from "js-cookie";
 
 export const refreshToken = async (): Promise<string> => {
   const accessToken = tokenService.getAccessToken();
@@ -25,6 +25,7 @@ export const refreshToken = async (): Promise<string> => {
   const newAccessToken = data.data.accessToken;
   const newRefreshToken = data.data.refreshToken;
   tokenService.setToken(newAccessToken, newRefreshToken);
+  // console.log('newAccessToken', newAccessToken);
 
   return newAccessToken;
 };
@@ -51,7 +52,7 @@ class AxiosClient {
 
   // 🧩 Thêm token vào request
   private handleRequest = (config: InternalAxiosRequestConfig) => {
-    const token = Cookies.get("access_token");
+    const token = tokenService.getAccessToken();
     if (token) {
       config.headers = config.headers || {};
       config.headers.Authorization = `Bearer ${token}`;
@@ -76,6 +77,7 @@ class AxiosClient {
           });
         });
       }
+      // console.log("refreshSubscribers", this.refreshSubscribers);
 
       this.isRefreshing = true;
 
@@ -86,7 +88,7 @@ class AxiosClient {
 
         return this.instance(originalRequest);
       } catch (refreshError) {
-        authService.logout();
+        logoutUser();
         return Promise.reject(refreshError);
       } finally {
         this.isRefreshing = false;
@@ -94,7 +96,7 @@ class AxiosClient {
     }
 
     if (error.response?.status === 401) {
-      authService.logout();
+      logoutUser();
     }
 
     return Promise.reject(error);
@@ -107,6 +109,14 @@ class AxiosClient {
   private onRefreshed(token: string) {
     this.refreshSubscribers.forEach((cb) => cb(token));
     this.refreshSubscribers = [];
+  }
+
+  async getInfinite<T>(
+    url: string,
+    config?: AxiosRequestConfig
+  ): Promise<InfiniteResponse<T>> {
+    const res = await this.instance.get<InfiniteResponse<T>>(url, config);
+    return res.data;
   }
 
   // GET
@@ -125,6 +135,16 @@ class AxiosClient {
     config?: AxiosRequestConfig
   ): Promise<ApiResponse<T>> {
     const res = await this.instance.post<ApiResponse<T>>(url, body, config);
+    return res.data;
+  }
+
+  // PATCH
+  async patch<T>(
+    url: string,
+    body?: any,
+    config?: AxiosRequestConfig
+  ): Promise<ApiResponse<T>> {
+    const res = await this.instance.patch<ApiResponse<T>>(url, body, config);
     return res.data;
   }
 

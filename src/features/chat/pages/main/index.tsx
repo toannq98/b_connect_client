@@ -3,9 +3,13 @@ import NewChatIcon from "@/components/Icons/NewChat";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import clsx from "clsx";
 import { Search } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { CreateChatModal } from "../../components/CreateChatModal";
+import {
+  connectChatSocket,
+  disconnectChatSocket,
+} from "@/lib/socket/socket.manager";
 
 export default function MessagesPage() {
   const [openModal, setOpenModal] = useState(false);
@@ -59,7 +63,7 @@ export default function MessagesPage() {
 
   const filteredMessages = useMemo(() => {
     let list = messages.filter((m) =>
-      m.name.toLowerCase().includes(search.toLowerCase())
+      m.name.toLowerCase().includes(search.toLowerCase()),
     );
     if (filter === "unread") list = list.filter((m) => m.unread);
     if (filter === "groups") list = list.filter((m) => m.group);
@@ -70,6 +74,14 @@ export default function MessagesPage() {
     const msg = messages.find((m) => m.id === id);
     if (msg && msg.unread) msg.unread = false;
   };
+
+  useEffect(() => {
+    connectChatSocket();
+
+    return () => {
+      disconnectChatSocket();
+    };
+  }, []);
 
   return (
     <>
@@ -123,7 +135,7 @@ export default function MessagesPage() {
                   "px-4 py-1.5 rounded-full text-sm font-medium transition-all border border-gray-200 whitespace-nowrap",
                   filter === f.key
                     ? "bg-primary text-white border-primary"
-                    : "bg-white text-gray-600 hover:bg-gray-100"
+                    : "bg-white text-gray-600 hover:bg-gray-100",
                 )}
               >
                 {f.label}
@@ -144,7 +156,7 @@ export default function MessagesPage() {
                 }}
                 className={clsx(
                   "relative flex items-center gap-4 py-3 px-[16px] transition-all cursor-pointer border-b shadow-custom-2 hover:shadow-custom-3 hover:z-10 border-transparent",
-                  msg.unread ? "" : "bg-[#f2f6fc]"
+                  msg.unread ? "" : "bg-[#f2f6fc]",
                 )}
               >
                 <div className="relative shrink-0">
@@ -153,7 +165,7 @@ export default function MessagesPage() {
                     alt={msg.name}
                     className={clsx(
                       "w-12 h-12 rounded-full object-cover transition-all",
-                      msg.unread && "ring-2 ring-[#00994C]/40"
+                      msg.unread && "ring-2 ring-[#00994C]/40",
                     )}
                   />
 
@@ -161,7 +173,7 @@ export default function MessagesPage() {
                   <span
                     className={clsx(
                       "absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-white shadow-sm",
-                      msg.online ? "bg-[#2ECC71]" : "bg-gray-400"
+                      msg.online ? "bg-[#2ECC71]" : "bg-gray-400",
                     )}
                   ></span>
                 </div>
@@ -173,7 +185,7 @@ export default function MessagesPage() {
                         "truncate",
                         msg.unread
                           ? "text-gray-900 font-semibold"
-                          : "text-gray-800 font-medium"
+                          : "text-gray-800 font-medium",
                       )}
                     >
                       {msg.name}
@@ -181,7 +193,7 @@ export default function MessagesPage() {
                     <span
                       className={clsx(
                         "text-xs",
-                        msg.unread ? "text-[#00994C]" : "text-gray-400"
+                        msg.unread ? "text-[#00994C]" : "text-gray-400",
                       )}
                     >
                       {msg.time}
@@ -192,7 +204,7 @@ export default function MessagesPage() {
                       "text-sm truncate",
                       msg.unread
                         ? "text-gray-800 font-medium"
-                        : "text-gray-500 font-normal"
+                        : "text-gray-500 font-normal",
                     )}
                   >
                     {msg.lastMessage}
@@ -200,7 +212,7 @@ export default function MessagesPage() {
                 </div>
               </div>
             ))}
-            <div className="h-1 block"/>
+            <div className="h-1 block" />
           </div>
         </ScrollArea>
 

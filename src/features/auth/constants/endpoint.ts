@@ -1,7 +1,7 @@
-const AUTH_API = {
+const AUTH_API_ENDPOINT = {
   GOOGLE_LOGIN: "/auth/google",
   ME: "/auth/me",
-  REFRESH_TOKEN: "/auth/refresh-token"
+  REFRESH_TOKEN: "/auth/refresh-token",
 };
 
-export default AUTH_API;
+export default AUTH_API_ENDPOINT;
