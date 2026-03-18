@@ -5,7 +5,7 @@ import {
 } from "@tanstack/react-query";
 import { acceptFriendApi } from "../../api/friend.api";
 import { AcceptFriendApiBody } from "../../types/friend-api.types";
-import { friendQueryKey } from "../queries/query-keys";
+import { friendQueryKey } from "../query-keys";
 import { InfiniteResponse } from "@/types/response-api.type";
 import { friendConfig } from "../../constant/config";
 

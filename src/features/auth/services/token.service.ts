@@ -1,5 +1,6 @@
 import { ACCESS_TOKEN, REFRESH_TOKEN } from "@/constants/core";
 import Cookies from "js-cookie";
+import { jwtDecode } from "jwt-decode";
 
 export const tokenService = {
   setToken(accessToken: string, refreshToken?: string) {
@@ -16,4 +17,5 @@ export const tokenService = {
     Cookies.remove(ACCESS_TOKEN);
     Cookies.remove(REFRESH_TOKEN);
   },
+  deCodeToken: (token: string) => jwtDecode<any>(token),
 };

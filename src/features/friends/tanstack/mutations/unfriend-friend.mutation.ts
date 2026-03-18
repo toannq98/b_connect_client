@@ -9,7 +9,7 @@ import { friendConfig } from "../../constant/config";
 import {
   UnfriendApiBody
 } from "../../types/friend-api.types";
-import { friendQueryKey } from "../queries/query-keys";
+import { friendQueryKey } from "../query-keys";
 
 export const useUnfriend = () => {
   const queryClient = useQueryClient();

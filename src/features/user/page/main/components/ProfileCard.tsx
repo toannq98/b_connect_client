@@ -62,11 +62,6 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ profile, isMyProfile }) => {
 
     return (
       <div className="flex items-center gap-2">
-        {/* Message button */}
-        <button className="border border-gray-300 w-[33.6px] h-[33.6px] rounded-full hover:bg-gray-100 flex items-center justify-center">
-          <EnvelopeSimple className="text-[22px]" />
-        </button>
-
         {/* Action button */}
         {status === "NONE" && (
           <button
@@ -110,13 +105,45 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ profile, isMyProfile }) => {
             >
               <button
                 onClick={() => setOpenConfirm(true)}
-                className="w-full text-left text-sm px-3 py-2 rounded-md hover:bg-red-50 text-red-600 transition"
+                className="w-full text-left text-sm px-3 py-2 rounded-md hover:bg-gray-100 transition"
               >
                 Huỷ kết bạn
               </button>
             </PopoverContent>
           </Popover>
         )}
+
+        {status === "RECEIVED" && (
+          <Popover>
+            <PopoverTrigger asChild>
+              <button className="border border-gray-300 text-sm px-4 py-1.5 rounded-full hover:bg-gray-100 font-semibold transition">
+                Phản hồi
+              </button>
+            </PopoverTrigger>
+
+            <PopoverContent
+              align="end"
+              className="w-40 p-2 border border-gray-200 rounded-lg shadow-md bg-white"
+            >
+              <button
+                onClick={() => {}}
+                className="w-full text-left text-sm px-3 py-2 rounded-md transition hover:bg-gray-100"
+              >
+                Xác nhận
+              </button>
+              <button
+                onClick={() => {}}
+                className="w-full text-left text-sm px-3 py-2 rounded-md transition hover:bg-gray-100"
+              >
+                Xoá lời mời
+              </button>
+            </PopoverContent>
+          </Popover>
+        )}
+        {/* Message button */}
+        <button className="border border-gray-300 w-[33.6px] h-[33.6px] rounded-full hover:bg-gray-100 flex items-center justify-center">
+          <EnvelopeSimple className="text-[22px]" />
+        </button>
       </div>
     );
   };

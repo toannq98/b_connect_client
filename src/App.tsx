@@ -8,16 +8,18 @@ import {
 import MainPage from "./pages/MainPage";
 import StartPage from "./pages/StartPage";
 import { useAppSelector } from "./store/hook";
+import { notificationSocket } from "./features/notifications/socket/notification.socket";
 
 const App: React.FC = () => {
   const isLogin = useAppSelector((state) => state.auth.isLogin);
   const token = tokenService.getAccessToken();
-console.log('token', token);
 
   useEffect(() => {
     if (!token) return;
+    const { userId } = tokenService.deCodeToken(token);
 
     connectNotificationSocket(token);
+    notificationSocket.emit("notification:join", { userId });
 
     return () => {
       disconnectNotificationSocket();

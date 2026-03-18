@@ -1,7 +1,7 @@
 import { Outlet, useMatch } from "react-router";
 import { Fragment } from "react/jsx-runtime";
 import { useAppSelector } from "@/store/hook";
-import ToastComp from "@/components/Toast";
+import ToastComp from "@/components/Toast"
 import Header from "@/components/layout/components/Header";
 
 const MainPage: React.FC = () => {

@@ -7,7 +7,7 @@ import {
 import { rejectFriendApi } from "../../api/friend.api";
 import { friendConfig } from "../../constant/config";
 import { AcceptFriendApiBody } from "../../types/friend-api.types";
-import { friendQueryKey } from "../queries/query-keys";
+import { friendQueryKey } from "../query-keys";
 
 export const useRejectFriend = () => {
   const queryClient = useQueryClient();

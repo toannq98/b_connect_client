@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { requestFriendCountApi } from "../../api/friend.api";
-import { friendQueryKey } from "./query-keys";
+import { friendQueryKey } from "../query-keys";
 
 export const useCountFriendReqeustQuery = () => {
   return useQuery({
